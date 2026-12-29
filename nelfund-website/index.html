@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NELFUND — Nigerian Education Loan Fund | Zero-Interest Student Loans</title>
+  <meta name="description" content="Explore NELFUND — Nigeria's zero-interest student loan fund covering institutional tuition fees and ₦20,000 monthly upkeep allowances for public tertiary institutions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <!-- Top Scroll Progress Indicator -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-fill" id="scrollProgressFill"></div>
+  </div>
+
+  <!-- Confetti Overlay Canvas -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Live Disbursement Ticker Bar -->
+  <div class="ticker-bar" id="tickerBar" role="region" aria-label="Live disbursement ticker">
+    <span class="ticker-label">
+      <span class="pulse-dot"></span>
+      <span data-i18n="ticker_live">Live Feed</span>
+    </span>
+    <div class="ticker-window">
+      <div class="marquee-track" id="tickerTrack"></div>
+    </div>
+    <button type="button" class="ticker-close" id="tickerCloseBtn" aria-label="Dismiss announcement bar">✕</button>
+  </div>
+
+  <!-- Sticky Glass Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="NELFUND Home">
+        <div class="brand-crest">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">NELFUND</span>
+          <span class="brand-sub" data-i18n="brand_sub">Education Loan Fund</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#programs" class="nav-link" data-i18n="nav_programs">Programs</a>
+        <a href="#dashboard" class="nav-link" data-i18n="nav_impact">Impact</a>
+        <a href="#calculator" class="nav-link" data-i18n="nav_calculator">Calculator</a>
+        <a href="#tools" class="nav-link" data-i18n="nav_tools">Check &amp; Track</a>
+        <a href="#student-portal" class="nav-link" data-i18n="nav_dashboard">Dashboard</a>
+        <a href="#institutions" class="nav-link" data-i18n="nav_institutions">Institutions</a>
+        <a href="#faq" class="nav-link" data-i18n="nav_faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="search-trigger" id="globalSearchBtn" aria-label="Open quick search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-label" data-i18n="search_label">Search</span>
+          <span class="kbd">Ctrl K</span>
+        </button>
+
+        <!-- Language Switcher -->
+        <div class="lang-wrap" id="langSwitcherWrap">
+          <button type="button" class="lang-btn" id="langToggleBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Switch language">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span id="currentLangCode">EN</span>
+          </button>
+          <div class="lang-menu" id="langDropdownMenu" role="menu" aria-label="Select language">
+            <button type="button" class="lang-option is-active" data-lang-choice="en" role="menuitem"><span>English</span><span class="lang-code-pill">EN</span></button>
+            <button type="button" class="lang-option" data-lang-choice="ha" role="menuitem"><span>Hausa</span><span class="lang-code-pill">HA</span></button>
+            <button type="button" class="lang-option" data-lang-choice="yo" role="menuitem"><span>Yorùbá</span><span class="lang-code-pill">YO</span></button>
+            <button type="button" class="lang-option" data-lang-choice="ig" role="menuitem"><span>Igbo</span><span class="lang-code-pill">IG</span></button>
+            <button type="button" class="lang-option" data-lang-choice="pcm" role="menuitem"><span>Naija Pidgin</span><span class="lang-code-pill">PCM</span></button>
+          </div>
+        </div>
+
+        <div class="font-ctl" role="group" aria-label="Text size accessibility">
+          <button type="button" data-font-scale="0.92" title="Smaller text">A-</button>
+          <button type="button" data-font-scale="1" title="Default text">A</button>
+          <button type="button" data-font-scale="1.1" title="Larger text">A+</button>
+        </div>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle dark or light theme">
+          <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+
+        <button type="button" class="btn btn-primary btn-sm sheen-btn magnetic" data-open-wizard>
+          <span data-i18n="nav_apply">Apply Now</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="drawer-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--surface-border);">
+        <span class="brand-name">NELFUND Menu</span>
+        <button type="button" class="modal-close" id="drawerCloseBtn" aria-label="Close menu">✕</button>
+      </div>
+      <a href="#programs" class="nav-link drawer-link">Programs &amp; Coverage</a>
+      <a href="#dashboard" class="nav-link drawer-link">Disbursement Impact</a>
+      <a href="#calculator" class="nav-link drawer-link">Loan Calculator</a>
+      <a href="#tools" class="nav-link drawer-link" data-i18n="nav_tools">Eligibility &amp; Tracker</a>
+      <a href="#student-portal" class="nav-link drawer-link" data-i18n="nav_dashboard">Student Dashboard</a>
+      <a href="#journey" class="nav-link drawer-link">How to Apply</a>
+      <div class="drawer-lang-grid" aria-label="Choose language">
+        <button type="button" class="filter-chip is-active" data-lang-choice="en">EN</button>
+        <button type="button" class="filter-chip" data-lang-choice="ha">Hausa</button>
+        <button type="button" class="filter-chip" data-lang-choice="yo">Yorùbá</button>
+        <button type="button" class="filter-chip" data-lang-choice="ig">Igbo</button>
+        <button type="button" class="filter-chip" data-lang-choice="pcm">Pidgin</button>
+      </div>
+      <a href="#institutions" class="nav-link drawer-link">Institutions Directory</a>
+      <a href="#stories" class="nav-link drawer-link">Student Stories</a>
+      <a href="#news" class="nav-link drawer-link">News &amp; Circulars</a>
+      <a href="#faq" class="nav-link drawer-link">FAQs</a>
+      <a href="#contact" class="nav-link drawer-link">Support &amp; HQ</a>
+      <button type="button" class="btn btn-primary" style="margin-top:auto;" data-open-wizard>Try Demo Application</button>
+    </aside>
+  </div>
+
+  <main>
+    <!-- ==================== 1. 3D HERO SECTION ==================== -->
+    <section class="hero" id="hero">
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero-orb hero-orb-1 orb-blur-1" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-2 orb-blur-2" aria-hidden="true"></div>
+      <div class="hero-grid-pattern" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge bounce-in-anim">
+            <span class="pulse-dot"></span>
+            <span data-i18n="hero_badge">2026/2027 Session Open • Student Loans Act, 2024</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="word-mask"><span style="--i:0" data-i18n="hero_title_1">Financing</span></span>
+            <span class="word-mask"><span style="--i:1" data-i18n="hero_title_2">Nigeria’s</span></span><br>
+            <span class="word-mask"><span style="--i:2" class="text-shimmer" data-i18n="hero_title_3">Next Generation</span></span>
+            <span class="word-mask"><span style="--i:3" data-i18n="hero_title_4">of Scholars.</span></span>
+          </h1>
+
+          <div class="hero-kinetic-row">
+            <span data-i18n="hero_kinetic_prefix">Built for every student:</span>
+            <span class="kinetic-pill"><span class="kinetic-phrase" id="kineticPhrase">0% Interest Tuition Loans</span></span>
+          </div>
+
+          <p class="hero-subtitle" data-i18n="hero_subtitle">
+            The Nigerian Education Loan Fund empowers eligible students in public universities, polytechnics, colleges of education, and vocational centers with zero-interest tuition coverage and optional monthly upkeep allowances.
+          </p>
+
+          <div class="hero-ctas">
+            <button type="button" class="btn btn-gold btn-lg sheen-btn magnetic" data-open-wizard>
+              <span data-i18n="hero_cta_primary">Start Demo Application</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+            <a href="#student-portal" class="btn btn-ghost-light btn-lg magnetic" data-i18n="hero_cta_secondary">
+              Open Student Dashboard
+            </a>
+          </div>
+
+          <div class="hero-trust-row">
+            <span class="trust-item">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span data-i18n="trust_portal">Official Portal: nelf.gov.ng</span>
+            </span>
+            <span class="trust-item">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span data-i18n="trust_verify">NIN, BVN &amp; JAMB Verified</span>
+            </span>
+            <span class="trust-item">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              <span data-i18n="trust_free">Zero Application Fees</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Student Loan Pass Card -->
+        <div class="hero-visual scene-3d">
+          <div class="hero-float-pill pill-top float-badge-3d">
+            <div class="float-pill-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="m5 12 5 5L20 7"/></svg>
+            </div>
+            <div>
+              <div class="float-pill-val">₦406.32B</div>
+              <div class="float-pill-label">Total Disbursed</div>
+            </div>
+          </div>
+
+          <div class="card-3d-wrap" id="loanCard3D" role="button" tabindex="0" aria-label="Interactive 3D NELFUND Student Loan Card — click to flip">
+            <div class="card-3d-flipper">
+              <!-- Front Face -->
+              <div class="card-3d-face card-3d-front">
+                <div class="card-holo-glare"></div>
+                <div class="card-top-row">
+                  <div class="card-chip-group">
+                    <div class="card-emv" aria-hidden="true"></div>
+                    <div>
+                      <div style="font-family:var(--font-display);font-weight:800;font-size:1rem;letter-spacing:0.04em;">NELFUND</div>
+                      <div style="font-size:0.62rem;opacity:0.78;letter-spacing:0.08em;text-transform:uppercase;">Student Loan Pass</div>
+                    </div>
+                  </div>
+                  <span class="card-badge-interest">0% INTEREST</span>
+                </div>
+
+                <div class="card-number-block">
+                  <div class="card-label-xs">Sample Tracking ID</div>
+                  <div class="card-mono-id">NELF • 2026 • 104829</div>
+                </div>
+
+                <div class="card-bottom-row">
+                  <div>
+                    <div class="card-label-xs">Beneficiary</div>
+                    <div class="card-holder-name">AMINA BELLO</div>
+                    <div class="card-holder-sub">ABU Zaria • Public University</div>
+                  </div>
+                  <div>
+                    <div class="card-label-xs" style="text-align:right;">Upkeep Stipend</div>
+                    <div class="card-upkeep-val">₦20,000/mo</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Back Face -->
+              <div class="card-3d-face card-3d-back">
+                <div class="card-holo-glare"></div>
+                <div class="card-mag-strip" aria-hidden="true"></div>
+                <div class="card-back-grid">
+                  <div class="card-back-meta">
+                    <div><strong>Coverage:</strong> Institutional Fees + Optional Upkeep</div>
+                    <div><strong>Repayment:</strong> Starts 2 yrs post-NYSC (10% PAYE)</div>
+                    <div><strong>Verification:</strong> NIN • BVN • JAMB Linked</div>
+                    <div><strong>HQ:</strong> Wuse 2, FCT, Abuja, Nigeria</div>
+                  </div>
+                  <div class="card-qr-box" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" width="58" height="58">
+                      <rect width="36" height="36" fill="#fff"/>
+                      <path fill="#042516" d="M2 2h10v10H2zM4 4v6h6V4zM6 6h2v2H6zM24 2h10v10H24zM26 4v6h6V4zM28 6h2v2h-2zM2 24h10v10H2zM4 26v6h6v-6zM6 28h2v2H6zM15 2h3v3h-3zM19 5h3v3h-3zM15 9h3v4h-3zM2 15h4v3H2zM8 15h4v3H8zM14 14h5v5h-5zM21 15h4v3h-4zM27 14h7v3h-7zM14 21h3v3h-3zM19 20h4v4h-4zM25 21h3v3h-3zM30 20h4v5h-4zM15 26h4v3h-4zM21 27h5v3h-5zM28 28h6v6h-6zM15 31h4v3h-4z"/>
+                    </svg>
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:0.68rem;opacity:0.75;padding-top:8px;border-top:1px solid rgba(255,255,255,0.12);">
+                  <span>DEMO VISUALIZATION</span>
+                  <span>OFFICIAL: NELF.GOV.NG</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-float-pill pill-bottom float-badge-3d-alt">
+            <div class="float-pill-icon gold">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <div class="float-pill-val">1.89M+</div>
+              <div class="float-pill-label">Students Funded</div>
+            </div>
+          </div>
+
+          <span class="card-flip-hint">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            Hover to tilt • Click card to flip in 3D
+          </span>
+        </div>
+      </div>
+
+      <a href="#stats" class="scroll-cue" aria-label="Scroll to impact statistics">
+        <span class="scroll-mouse"><span class="scroll-wheel-dot"></span></span>
+        <span>Explore</span>
+      </a>
+    </section>
+
+    <!-- ==================== 2. IMPACT COUNTER STRIP ==================== -->
+    <section class="stats-section" id="stats">
+      <div class="container">
+        <div class="stats-grid stagger-children">
+          <div class="stat-card spotlight-card hover-lift">
+            <div class="stat-icon">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div class="stat-number counter" data-target="406.32" data-decimals="2" data-prefix="₦" data-suffix="B">₦406.32B</div>
+            <div class="stat-label" data-i18n="stat_disbursed">Cumulative Disbursed</div>
+            <div class="stat-sub">₦224.27B tuition • ₦182.05B upkeep</div>
+          </div>
+
+          <div class="stat-card gold-top spotlight-card hover-lift">
+            <div class="stat-icon" style="color:var(--gold-700);background:var(--gold-100);">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+            </div>
+            <div class="stat-number counter" data-target="1.89" data-decimals="2" data-suffix="M+">1.89M+</div>
+            <div class="stat-label" data-i18n="stat_beneficiaries">Active Beneficiaries</div>
+            <div class="stat-sub">Across 36 states &amp; FCT Abuja</div>
+          </div>
+
+          <div class="stat-card spotlight-card hover-lift">
+            <div class="stat-icon">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/></svg>
+            </div>
+            <div class="stat-number counter" data-target="325" data-decimals="0" data-suffix="+">325+</div>
+            <div class="stat-label" data-i18n="stat_institutions">Onboarded Institutions</div>
+            <div class="stat-sub">Universities, Polys, COEs &amp; TVET</div>
+          </div>
+
+          <div class="stat-card gold-top spotlight-card hover-lift">
+            <div class="stat-icon" style="color:var(--gold-700);background:var(--gold-100);">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="stat-number counter" data-target="0" data-decimals="0" data-suffix="%">0%</div>
+            <div class="stat-label" data-i18n="stat_interest">Interest Rate</div>
+            <div class="stat-sub">Deferred 2 yrs post-NYSC completion</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. CORE PROGRAMS (3D TILT CARDS) ==================== -->
+    <section id="programs">
+      <div class="container">
+        <div class="section-head is-center reveal reveal-up">
+          <span class="eyebrow" data-i18n="prog_eyebrow">Loan Structure &amp; Pillars</span>
+          <h2 class="section-title" data-i18n="prog_title">Designed for Every Public Campus in Nigeria</h2>
+          <p class="section-desc">Hover over each pillar to explore how NELFUND combines direct institutional tuition settlement, optional living stipends, and humane post-graduation repayment.</p>
+        </div>
+
+        <div class="programs-grid stagger-children">
+          <article class="program-card tilt-card spotlight-card">
+            <div class="program-icon tilt-pop">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg>
+            </div>
+            <span class="program-tag">Direct Settlement</span>
+            <h3 class="program-title">Institutional Tuition Loan</h3>
+            <p class="program-desc">100% of verified institutional charges and tuition fees are paid directly to your university, polytechnic, or college of education — eliminating registration holds.</p>
+            <div class="program-foot"><span>Paid to Institution</span><span>0% Interest</span></div>
+          </article>
+
+          <article class="program-card tilt-card spotlight-card">
+            <div class="program-icon gold tilt-pop">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg>
+            </div>
+            <span class="program-tag">Optional Stipend</span>
+            <h3 class="program-title">₦20,000 Monthly Upkeep</h3>
+            <p class="program-desc">Support feeding, books, data, and campus transport with a monthly allowance credited straight to your verified Nigerian bank account during active session months.</p>
+            <div class="program-foot"><span>Paid to Student</span><span>Opt-in Anytime</span></div>
+          </article>
+
+          <article class="program-card tilt-card spotlight-card">
+            <div class="program-icon tilt-pop">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <span class="program-tag">Skills &amp; Industry</span>
+            <h3 class="program-title">Vocational &amp; TVET Track</h3>
+            <p class="program-desc">Expanding opportunity beyond degree halls — Nigerian youths enrolled in accredited technical, engineering, and skills acquisition centers qualify equally.</p>
+            <div class="program-foot"><span>32+ TVET Centers</span><span>Active</span></div>
+          </article>
+
+          <article class="program-card tilt-card spotlight-card">
+            <div class="program-icon gold tilt-pop">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <span class="program-tag">Graduate Relief</span>
+            <h3 class="program-title">2-Year Post-NYSC Grace</h3>
+            <p class="program-desc">Zero repayments while studying, zero during your mandatory NYSC year, and zero for two full years after completing service — giving your career room to grow.</p>
+            <div class="program-foot"><span>Deferred Start</span><span>10% PAYE</span></div>
+          </article>
+
+          <article class="program-card tilt-card spotlight-card">
+            <div class="program-icon tilt-pop">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <span class="program-tag">Digital Integrity</span>
+            <h3 class="program-title">Paperless National Verification</h3>
+            <p class="program-desc">Seamless validation powered by NIN, BVN, and JAMB database checks removes middlemen, physical queues, and collateral requirements nationwide.</p>
+            <div class="program-foot"><span>Fully Online</span><span>No Guarantors</span></div>
+          </article>
+
+          <article class="program-card tilt-card spotlight-card">
+            <div class="program-icon gold tilt-pop">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </div>
+            <span class="program-tag">Accountability</span>
+            <h3 class="program-title">Transparent Batch Tracking</h3>
+            <p class="program-desc">Track every stage from submission and registry confirmation to scheduled disbursement batch with real-time digital portal notifications.</p>
+            <div class="program-foot"><span>Live Status</span><span>325+ Portals</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. LIVE DISBURSEMENT DASHBOARD ==================== -->
+    <section class="surface-alt" id="dashboard">
+      <div class="container">
+        <div class="section-head reveal reveal-up">
+          <span class="eyebrow" data-i18n="impact_eyebrow">National Transparency</span>
+          <h2 class="section-title" data-i18n="impact_title">Interactive Disbursement Explorer</h2>
+          <p class="section-desc">Explore cumulative funding across Nigeria’s six geopolitical zones, institution categories, and multi-year rollout trajectory from May 2024 through December 2026.</p>
+        </div>
+
+        <div class="dashboard-shell reveal reveal-scale">
+          <div class="dash-header">
+            <div>
+              <div style="font-size:0.78rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;">Cumulative Overview (Late 2026)</div>
+              <div style="font-family:var(--font-display);font-size:1.55rem;font-weight:800;">₦406.32 Billion Disbursed • 2.7M+ Applications</div>
+            </div>
+            <div class="tabs-pill" role="tablist" aria-label="Dashboard view tabs">
+              <button type="button" class="tab-btn is-active" data-dash-tab="zones">By Geopolitical Zone</button>
+              <button type="button" class="tab-btn" data-dash-tab="types">By Institution Type</button>
+              <button type="button" class="tab-btn" data-dash-tab="trend">Growth Trend</button>
+            </div>
+          </div>
+
+          <!-- View 1: Geopolitical Zone Explorer -->
+          <div class="dash-grid" id="dashViewZones">
+            <div>
+              <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:14px;">Click any geopolitical zone tile to inspect tuition vs. upkeep breakdown and leading schools (illustrative zonal split aligned to ₦406.32B cumulative total).</p>
+              <div class="zone-map-grid" id="zoneMapGrid"></div>
+            </div>
+            <div class="zone-detail-panel" id="zoneDetailPanel"></div>
+          </div>
+
+          <!-- View 2: Institution Types -->
+          <div id="dashViewTypes" style="display:none;">
+            <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:18px;">Distribution across all 325+ accredited public tertiary institutions and vocational centers.</p>
+            <div class="bar-chart-list" id="typesBarChart"></div>
+          </div>
+
+          <!-- View 3: Cumulative Growth Trend -->
+          <div id="dashViewTrend" style="display:none;">
+            <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:14px;">Cumulative disbursements from portal launch in May 2024 to December 2026 (₦ Billions).</p>
+            <div class="trend-svg-wrap" id="trendSvgWrap"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. INTERACTIVE LOAN CALCULATOR ==================== -->
+    <section id="calculator">
+      <div class="container">
+        <div class="section-head is-center reveal reveal-up">
+          <span class="eyebrow" data-i18n="calc_eyebrow">Smart Planning Tool</span>
+          <h2 class="section-title" data-i18n="calc_title">Loan &amp; Repayment Calculator</h2>
+          <p class="section-desc">Estimate your total 0% interest funding over your degree plus your projected monthly 10% PAYE contribution after graduation, NYSC, and the 2-year grace period.</p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-panel reveal reveal-left">
+            <div class="slider-group">
+              <div class="slider-head">
+                <label class="slider-label" for="calcTuition">Annual Institutional Tuition Fee</label>
+                <span class="slider-val" id="calcTuitionVal">₦120,000</span>
+              </div>
+              <input type="range" id="calcTuition" min="30000" max="500000" step="5000" value="120000">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label class="slider-label" for="calcYears">Program Duration</label>
+                <span class="slider-val" id="calcYearsVal">4 Years</span>
+              </div>
+              <input type="range" id="calcYears" min="1" max="6" step="1" value="4">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label class="slider-label" for="calcMonths">Active Session Months / Year</label>
+                <span class="slider-val" id="calcMonthsVal">9 Months/yr</span>
+              </div>
+              <input type="range" id="calcMonths" min="6" max="12" step="1" value="9">
+            </div>
+
+            <div class="toggle-row">
+              <div>
+                <div style="font-weight:700;font-size:0.9rem;">Include ₦20,000/month Upkeep Allowance</div>
+                <div style="font-size:0.78rem;color:var(--text-muted);">Optional living stipend paid straight to your bank account</div>
+              </div>
+              <button type="button" class="switch-btn is-on" id="calcUpkeepToggle" role="switch" aria-checked="true" aria-label="Toggle monthly upkeep allowance"></button>
+            </div>
+
+            <div class="slider-group" style="margin-bottom:20px;">
+              <div class="slider-head">
+                <label class="slider-label" for="calcSalary">Expected Post-NYSC Monthly Salary</label>
+                <span class="slider-val" id="calcSalaryVal">₦250,000/mo</span>
+              </div>
+              <input type="range" id="calcSalary" min="70000" max="1500000" step="10000" value="250000">
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary sheen-btn" id="calcPrefillBtn">Pre-fill Demo Application →</button>
+              <button type="button" class="btn btn-outline" id="calcPrintBtn">Print Estimate</button>
+            </div>
+          </div>
+
+          <div class="calc-result-card reveal reveal-right">
+            <div class="donut-wrap">
+              <div class="donut-center-wrap">
+                <svg class="donut-svg" viewBox="0 0 160 160" aria-hidden="true">
+                  <circle cx="80" cy="80" r="66" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="18"/>
+                  <circle id="donutTuitionArc" cx="80" cy="80" r="66" fill="none" stroke="#22c55e" stroke-width="18" stroke-linecap="butt" style="transition:stroke-dasharray 0.45s ease;"/>
+                  <circle id="donutUpkeepArc" cx="80" cy="80" r="66" fill="none" stroke="#f0b941" stroke-width="18" stroke-linecap="butt" style="transition:stroke-dasharray 0.45s ease, stroke-dashoffset 0.45s ease;"/>
+                </svg>
+                <div class="donut-center-text">
+                  <span class="donut-center-num" id="donutCenterNum">₦1.20M</span>
+                  <span class="donut-center-sub">0% Interest</span>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;font-size:0.84rem;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span style="width:12px;height:12px;border-radius:4px;background:#22c55e;"></span>
+                  <span>Tuition Coverage</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span style="width:12px;height:12px;border-radius:4px;background:#f0b941;"></span>
+                  <span>Upkeep Allowances</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-breakdown-list">
+              <div class="calc-row"><span>Total Institutional Tuition</span><strong id="outTotalTuition">₦480,000</strong></div>
+              <div class="calc-row"><span>Total Upkeep Allowance</span><strong id="outTotalUpkeep">₦720,000</strong></div>
+              <div class="calc-row is-total"><span>Total Zero-Interest Loan</span><strong id="outGrandTotal">₦1,200,000</strong></div>
+              <div class="calc-row"><span>Monthly Repayment (10% PAYE)</span><strong id="outMonthlyPaye">₦25,000/mo</strong></div>
+              <div class="calc-row"><span>Estimated Payoff Duration</span><strong id="outRepayDuration">48 mo (4.0 yrs)</strong></div>
+              <div class="calc-row"><span>Projected Debt-Free Year*</span><strong id="outDebtFreeYear" style="color:#86efac;">2037</strong></div>
+            </div>
+            <p style="font-size:0.71rem;color:rgba(206,238,218,0.68);margin-top:14px;">*Includes graduation duration + 1 yr NYSC + 2 yrs grace period before first deduction.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. ELIGIBILITY CHECKER & TRACKER ==================== -->
+    <section class="surface-alt" id="tools">
+      <div class="container">
+        <div class="section-head is-center reveal reveal-up">
+          <span class="eyebrow" data-i18n="tools_eyebrow">Self-Service Portal Demo</span>
+          <h2 class="section-title" data-i18n="tools_title">Check Eligibility &amp; Track Applications</h2>
+          <p class="section-desc">Verify your qualification in under 30 seconds or test our interactive status tracker with sample records or any tracking ID you create in the demo wizard.</p>
+        </div>
+
+        <div class="tools-split">
+          <!-- Eligibility Quiz -->
+          <div class="tool-box reveal reveal-left">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h3 style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;">Instant Eligibility Checker</h3>
+              <span class="eyebrow" style="margin:0;">4 Steps</span>
+            </div>
+            <div class="quiz-progress-bar">
+              <div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div>
+            </div>
+            <div id="quizBody" style="flex:1;"></div>
+          </div>
+
+          <!-- Status Tracker -->
+          <div class="tool-box reveal reveal-right">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h3 style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;">Live Status Tracker</h3>
+              <span class="eyebrow" style="margin:0;">Demo DB</span>
+            </div>
+            <form class="tracker-input-row" id="trackerForm">
+              <input type="text" id="trackerInput" class="input-field" placeholder="Enter Tracking ID (e.g. NELF-2026-104829)" value="NELF-2026-104829">
+              <button type="submit" class="btn btn-primary sheen-btn">Track</button>
+            </form>
+            <div class="sample-id-chips">
+              <button type="button" class="id-chip" data-sample-id="NELF-2026-104829">NELF-2026-104829</button>
+              <button type="button" class="id-chip" data-sample-id="NELF-2026-552104">NELF-2026-552104</button>
+              <button type="button" class="id-chip" data-sample-id="NELF-2026-889312">NELF-2026-889312</button>
+            </div>
+            <div id="trackerResult" style="flex:1;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6B. INTERACTIVE STUDENT DASHBOARD ==================== -->
+    <section id="student-portal">
+      <div class="container">
+        <div class="section-head is-center reveal reveal-up">
+          <span class="eyebrow" data-i18n="dash_eyebrow">Student Portal Workspace</span>
+          <h2 class="section-title" data-i18n="dash_title">Your Interactive Student Dashboard</h2>
+          <p class="section-desc" data-i18n="dash_desc">Manage your loan overview, inspect tuition and upkeep disbursements, view submitted applications, upload documents, and customize your bank profile — all synced locally.</p>
+        </div>
+
+        <div class="sd-shell reveal reveal-scale">
+          <aside class="sd-sidebar" aria-label="Student dashboard navigation">
+            <div class="sd-user-card">
+              <div class="sd-avatar" id="sdAvatar">AB</div>
+              <div style="min-width:0;">
+                <div id="sdName" style="font-weight:700;font-size:0.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Amina Bello</div>
+                <div id="sdSub" style="font-size:0.71rem;opacity:0.78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">ABU • U22/ENG/1048</div>
+              </div>
+            </div>
+
+            <nav class="sd-nav" aria-label="Dashboard tabs">
+              <button type="button" class="sd-nav-btn is-active" data-sd-tab="overview">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                <span data-i18n="dash_tab_overview">Overview</span>
+              </button>
+              <button type="button" class="sd-nav-btn" data-sd-tab="ledger">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg>
+                <span data-i18n="dash_tab_ledger">Disbursement Ledger</span>
+              </button>
+              <button type="button" class="sd-nav-btn" data-sd-tab="apps">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span data-i18n="dash_tab_apps">My Applications</span>
+              </button>
+              <button type="button" class="sd-nav-btn" data-sd-tab="repay">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span data-i18n="dash_tab_repay">Repayment Plan</span>
+              </button>
+              <button type="button" class="sd-nav-btn" data-sd-tab="docs">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+                <span data-i18n="dash_tab_docs">Documents Vault</span>
+              </button>
+              <button type="button" class="sd-nav-btn" data-sd-tab="settings">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span data-i18n="dash_tab_settings">Profile &amp; Bank</span>
+              </button>
+            </nav>
+
+            <div style="margin-top:auto;padding:12px;border-radius:12px;background:rgba(255,255,255,0.06);font-size:0.72rem;line-height:1.5;opacity:0.8;">
+              <strong>Demo Student Portal</strong><br>
+              All profile edits, uploads &amp; applications save locally in your browser. Official portal: <strong>nelf.gov.ng</strong>
+            </div>
+          </aside>
+
+          <div class="sd-main" id="studentDashPanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. SCROLL-DRAWN 5-STEP APPLICATION JOURNEY ==================== -->
+    <section id="journey">
+      <div class="container">
+        <div class="section-head is-center reveal reveal-up">
+          <span class="eyebrow" data-i18n="journey_eyebrow">How It Works</span>
+          <h2 class="section-title" data-i18n="journey_title">From Registration to Direct Disbursement</h2>
+          <p class="section-desc">Scroll down to follow the 100% digital, paperless journey from account creation to tuition and upkeep settlement.</p>
+        </div>
+
+        <div class="timeline-wrap" id="timelineWrap">
+          <div class="timeline-line-bg" aria-hidden="true"></div>
+          <div class="timeline-line-fill" id="timelineLineFill" aria-hidden="true"></div>
+
+          <div class="timeline-item reveal reveal-left">
+            <div class="timeline-node">1</div>
+            <div class="timeline-card hover-lift">
+              <span class="program-tag">Minute 1–3</span>
+              <h3 class="program-title">Create Your Portal Profile</h3>
+              <p class="program-desc">Sign up on <strong>nelf.gov.ng</strong> using your valid email address, phone number, and JAMB admission details.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal reveal-right">
+            <div class="timeline-node">2</div>
+            <div class="timeline-card hover-lift">
+              <span class="program-tag">Automated Check</span>
+              <h3 class="program-title">Verify NIN &amp; BVN Identity</h3>
+              <p class="program-desc">Secure digital cross-checking links your national identity and personal bank account without physical paperwork.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal reveal-left">
+            <div class="timeline-node">3</div>
+            <div class="timeline-card hover-lift">
+              <span class="program-tag">Active Session</span>
+              <h3 class="program-title">Select Tuition &amp; Optional Upkeep</h3>
+              <p class="program-desc">Pick your current academic session, attach institutional fee details, and toggle the optional ₦20,000/month upkeep stipend.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal reveal-right">
+            <div class="timeline-node">4</div>
+            <div class="timeline-card hover-lift">
+              <span class="program-tag">Campus Registry</span>
+              <h3 class="program-title">Institution Confirmation</h3>
+              <p class="program-desc">Your university, polytechnic, or college registry digitally validates your enrollment and approved institutional charges.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal reveal-left">
+            <div class="timeline-node">5</div>
+            <div class="timeline-card hover-lift">
+              <span class="program-tag">Zero Interest</span>
+              <h3 class="program-title">Direct Disbursement</h3>
+              <p class="program-desc">NELFUND pays tuition directly to your institution and credits monthly upkeep stipends directly into your bank account.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. REPAYMENT & NYSC LIFECYCLE ==================== -->
+    <section class="surface-alt" id="repayment">
+      <div class="container">
+        <div class="section-head is-center reveal reveal-up">
+          <span class="eyebrow" data-i18n="repay_eyebrow">Repayment Framework</span>
+          <h2 class="section-title" data-i18n="repay_title">Fair, Deferred, Income-Based Repayment</h2>
+          <p class="section-desc">You never repay a single kobo while studying, during NYSC, or for two full years after completing service.</p>
+        </div>
+
+        <div class="lifecycle-box reveal reveal-scale">
+          <div style="display:flex;justify-content:center;">
+            <div class="tabs-pill">
+              <button type="button" class="tab-btn is-active" data-repay-track="employed">Employed (10% PAYE)</button>
+              <button type="button" class="tab-btn" data-repay-track="self">Self-Employed Track</button>
+            </div>
+          </div>
+
+          <div class="lifecycle-track">
+            <div class="life-seg is-emerald">
+              <div class="life-dur">Study Years (1–6 yrs)</div>
+              <div class="life-title">Focus on Learning</div>
+              <div class="life-desc">₦0 repayment. Tuition settled &amp; optional upkeep active.</div>
+            </div>
+            <div class="life-seg">
+              <div class="life-dur">1 Year</div>
+              <div class="life-title">NYSC Service</div>
+              <div class="life-desc">₦0 repayment during national youth service.</div>
+            </div>
+            <div class="life-seg is-gold">
+              <div class="life-dur">2 Full Years</div>
+              <div class="life-title">Grace Period</div>
+              <div class="life-desc">₦0 repayment while launching your career or business.</div>
+            </div>
+            <div class="life-seg is-emerald">
+              <div class="life-dur">Post-Grace</div>
+              <div class="life-title">10% Monthly Remittance</div>
+              <div class="life-desc">Zero interest. Deducted smoothly until principal is cleared.</div>
+            </div>
+            <div class="life-seg is-gold">
+              <div class="life-dur">Milestone</div>
+              <div class="life-title">Debt-Free!</div>
+              <div class="life-desc">Clearance certificate issued electronically.</div>
+            </div>
+          </div>
+
+          <div id="repayTrackDetail" style="padding:16px 20px;border-radius:14px;background:var(--bg-subtle);border:1px solid var(--surface-border);font-size:0.9rem;color:var(--text-secondary);line-height:1.65;">
+            <strong>Employed (PAYE) Track:</strong> Upon securing employment after the 2-year post-NYSC grace period, update your employer details on the portal. Your employer remits <strong>10% of your monthly salary at source</strong> directly to NELFUND until the 0% interest principal is fully settled.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. PARTICIPATING INSTITUTIONS DIRECTORY ==================== -->
+    <section id="institutions">
+      <div class="container">
+        <div class="section-head reveal reveal-up">
+          <span class="eyebrow" data-i18n="inst_eyebrow">325+ Public Campuses</span>
+          <h2 class="section-title" data-i18n="inst_title">Participating Institutions Directory</h2>
+          <p class="section-desc">Search and filter featured onboarded federal universities, state universities, polytechnics, colleges of education, and TVET centers across all six geopolitical zones.</p>
+        </div>
+
+        <div class="filter-bar reveal reveal-up">
+          <div class="search-box-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="instSearch" class="input-field" placeholder="Search by university, acronym (e.g. UNILAG, ABU), or state...">
+          </div>
+          <select id="instTypeFilter" class="input-field" style="max-width:240px;">
+            <option value="ALL">All Institution Types</option>
+            <option value="Federal University">Federal Universities</option>
+            <option value="State University">State Universities</option>
+            <option value="Polytechnic">Polytechnics</option>
+            <option value="College of Education">Colleges of Education</option>
+            <option value="Vocational Center">Vocational / TVET Centers</option>
+          </select>
+        </div>
+
+        <div class="chip-row">
+          <button type="button" class="filter-chip is-active" data-zone-filter="ALL">All Zones</button>
+          <button type="button" class="filter-chip" data-zone-filter="SW">South-West</button>
+          <button type="button" class="filter-chip" data-zone-filter="NW">North-West</button>
+          <button type="button" class="filter-chip" data-zone-filter="NC">North-Central</button>
+          <button type="button" class="filter-chip" data-zone-filter="SS">South-South</button>
+          <button type="button" class="filter-chip" data-zone-filter="SE">South-East</button>
+          <button type="button" class="filter-chip" data-zone-filter="NE">North-East</button>
+        </div>
+
+        <p id="instResultCount" style="font-size:0.82rem;color:var(--text-muted);margin-bottom:16px;"></p>
+        <div class="inst-grid" id="instGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 10. STUDENT SUCCESS STORIES ==================== -->
+    <section class="surface-alt" id="stories">
+      <div class="container">
+        <div class="section-head is-center reveal reveal-up">
+          <span class="eyebrow" data-i18n="stories_eyebrow">Real Impact</span>
+          <h2 class="section-title" data-i18n="stories_title">Voices from Across Nigerian Campuses</h2>
+          <p class="section-desc">Illustrative beneficiary perspectives highlighting how zero-interest funding keeps students focused on labs, research, and graduation.</p>
+        </div>
+
+        <div id="storyCardSlot" class="reveal reveal-scale"></div>
+
+        <div class="carousel-controls">
+          <div class="carousel-dots" id="carouselDots"></div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="icon-btn" id="storyPrevBtn" aria-label="Previous story">←</button>
+            <button type="button" class="icon-btn" id="storyNextBtn" aria-label="Next story">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 11. NEWS & CIRCULARS ==================== -->
+    <section id="news">
+      <div class="container">
+        <div class="section-head reveal reveal-up">
+          <span class="eyebrow" data-i18n="news_eyebrow">Press &amp; Circulars</span>
+          <h2 class="section-title" data-i18n="news_title">Latest Updates &amp; Official Advisories</h2>
+          <p class="section-desc">Filter announcements covering cumulative disbursements, session windows, TVET onboarding, and public security alerts.</p>
+        </div>
+
+        <div class="chip-row" style="margin-bottom:26px;">
+          <button type="button" class="filter-chip is-active" data-news-cat="All">All Updates</button>
+          <button type="button" class="filter-chip" data-news-cat="Disbursements">Disbursements</button>
+          <button type="button" class="filter-chip" data-news-cat="Deadlines">Deadlines</button>
+          <button type="button" class="filter-chip" data-news-cat="Policy">Policy</button>
+          <button type="button" class="filter-chip" data-news-cat="Security Alerts">Security Alerts</button>
+        </div>
+
+        <div class="news-grid stagger-children" id="newsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 12. SEARCHABLE FAQ ACCORDION ==================== -->
+    <section class="surface-alt" id="faq">
+      <div class="container">
+        <div class="section-head is-center reveal reveal-up">
+          <span class="eyebrow" data-i18n="faq_eyebrow">Knowledge Base</span>
+          <h2 class="section-title" data-i18n="faq_title">Frequently Asked Questions</h2>
+          <p class="section-desc">Search or filter official guidance on eligibility, upkeep stipends, repayment deductions, and account security.</p>
+        </div>
+
+        <div style="max-width:620px;margin:0 auto 18px;" class="search-box-wrap">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="faqSearch" class="input-field" placeholder="Search questions (e.g. upkeep, NYSC, private, NIN)...">
+        </div>
+
+        <div class="chip-row" style="justify-content:center;margin-bottom:26px;">
+          <button type="button" class="filter-chip is-active" data-faq-cat="All">All</button>
+          <button type="button" class="filter-chip" data-faq-cat="General">General</button>
+          <button type="button" class="filter-chip" data-faq-cat="Eligibility">Eligibility</button>
+          <button type="button" class="filter-chip" data-faq-cat="Upkeep">Upkeep</button>
+          <button type="button" class="filter-chip" data-faq-cat="Repayment">Repayment</button>
+          <button type="button" class="filter-chip" data-faq-cat="Technical & Security">Security</button>
+        </div>
+
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 13. FRAUD ALERT & SUPPORT HQ ==================== -->
+    <section id="contact">
+      <div class="container">
+        <div class="fraud-banner reveal reveal-up">
+          <div>
+            <div style="font-family:var(--font-display);font-weight:800;font-size:1.12rem;color:var(--gold-700);margin-bottom:4px;">⚠ Official Fraud Prevention Notice</div>
+            <p style="font-size:0.88rem;color:var(--text-secondary);">NELFUND applications are <strong>100% free</strong>. Never pay agents or share OTP/BVN PINs. Only submit real applications at <strong>https://nelf.gov.ng</strong>.</p>
+          </div>
+          <a href="https://nelf.gov.ng" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm sheen-btn">Visit Official nelf.gov.ng ↗</a>
+        </div>
+
+        <div class="contact-grid">
+          <div class="info-card reveal reveal-left">
+            <div>
+              <span style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold-400);">National Headquarters</span>
+              <h3 style="font-family:var(--font-display);font-size:1.55rem;font-weight:800;margin-top:6px;">Get in Touch with NELFUND</h3>
+              <p style="font-size:0.88rem;color:rgba(225,245,233,0.82);margin-top:6px;">Need help with verification, institutional onboarding, or repayment guidelines? Reach out to our support desk.</p>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700;font-size:0.9rem;">Abuja Head Office</div>
+                <div style="font-size:0.84rem;opacity:0.85;">House 12, Plot 103–104, Monrovia Street, Wuse 2, FCT, Abuja, Nigeria</div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700;font-size:0.9rem;">Official Portal Domain</div>
+                <div style="display:flex;align-items:center;gap:8px;margin-top:2px;">
+                  <span style="font-family:var(--font-mono);font-size:0.85rem;">nelf.gov.ng</span>
+                  <button type="button" class="btn btn-ghost-light btn-sm" style="padding:3px 9px;font-size:0.7rem;" data-copy-text="https://nelf.gov.ng">Copy</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700;font-size:0.9rem;">Support Hours</div>
+                <div style="font-size:0.84rem;opacity:0.85;">Monday – Friday, 8:00 AM – 5:00 PM WAT</div>
+              </div>
+            </div>
+          </div>
+
+          <form class="calc-panel reveal reveal-right" id="supportForm">
+            <h3 style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;margin-bottom:6px;">Submit a Support Inquiry (Demo)</h3>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:18px;">Simulated ticket logging to preview the student helpdesk experience.</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="supName">Full Name</label>
+                <input id="supName" class="input-field" required placeholder="Your name">
+              </div>
+              <div class="form-field">
+                <label for="supEmail">Email Address</label>
+                <input id="supEmail" type="email" class="input-field" required placeholder="student@university.edu.ng">
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="supTopic">Inquiry Category</label>
+              <select id="supTopic" class="input-field">
+                <option>NIN / BVN Verification Help</option>
+                <option>Institution Registry Confirmation</option>
+                <option>Upkeep Allowance Disbursement</option>
+                <option>Repayment / NYSC Deferment</option>
+                <option>Report Fraud or Phishing Link</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="supMsg">Message</label>
+              <textarea id="supMsg" rows="4" class="input-field" required placeholder="Describe your inquiry without including sensitive PINs or passwords..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary sheen-btn" style="width:100%;">Submit Demo Ticket →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:14px;">
+            <div class="brand-crest">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg>
+            </div>
+            <div class="brand-text">
+              <span class="brand-name" style="color:#fff;">NELFUND</span>
+              <span class="brand-sub" style="color:rgba(200,235,214,0.68);">Nigerian Education Loan Fund</span>
+            </div>
+          </div>
+          <p style="font-size:0.85rem;line-height:1.65;max-width:320px;">Established under the Student Loans (Access to Higher Education) Act, 2024 to guarantee zero-interest access to higher education and vocational training across Nigeria.</p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="#programs">Loan Programs</a></li>
+            <li><a href="#dashboard">Disbursement Data</a></li>
+            <li><a href="#calculator">Loan Calculator</a></li>
+            <li><a href="#institutions">Institutions Directory</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Resources</h4>
+          <ul class="footer-links">
+            <li><a href="#tools">Eligibility Checker</a></li>
+            <li><a href="#tools">Application Tracker</a></li>
+            <li><a href="#repayment">Repayment Guide</a></li>
+            <li><a href="#faq">FAQs &amp; Security</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Circular Alerts (Demo)</h4>
+          <p style="font-size:0.82rem;margin-bottom:12px;">Receive disbursement summaries and session window reminders.</p>
+          <form id="newsletterForm" style="display:flex;gap:8px;">
+            <input type="email" required class="input-field" placeholder="you@email.com" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.18);color:#fff;padding:10px 12px;">
+            <button type="submit" class="btn btn-gold btn-sm">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 NELFUND Showcase Interface • Official applications exclusively at <a href="https://nelf.gov.ng" target="_blank" rel="noopener noreferrer" style="color:#86efac;text-decoration:underline;">nelf.gov.ng</a></span>
+        <span>Built with interactive HTML, CSS 3D &amp; Vanilla ES6 • Zero-build responsive app</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- 5-Step Demo Application Wizard Modal -->
+  <div class="modal-overlay" id="wizardModal" role="dialog" aria-modal="true" aria-labelledby="wizardTitle">
+    <div class="modal-panel modal-panel-anim">
+      <div class="modal-head">
+        <div>
+          <h3 id="wizardTitle" style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;">Student Loan Application (Demo Wizard)</h3>
+          <div style="font-size:0.78rem;color:var(--text-muted);">Simulates the paperless NELFUND process — saves locally to your browser</div>
+        </div>
+        <button type="button" class="modal-close" id="wizardCloseBtn" aria-label="Close application wizard">✕</button>
+      </div>
+      <div id="wizardBody"></div>
+    </div>
+  </div>
+
+  <!-- Global Quick Search Modal (Ctrl+K) -->
+  <div class="modal-overlay" id="searchModal" role="dialog" aria-modal="true" aria-label="Quick search">
+    <div class="modal-panel modal-panel-anim" style="max-width:580px;">
+      <div class="modal-head">
+        <input id="globalSearchInput" class="input-field" placeholder="Search institutions, FAQs, tools, or circulars..." style="border:none;background:transparent;font-size:1rem;padding:4px;">
+        <button type="button" class="modal-close" id="searchModalClose" aria-label="Close search">✕</button>
+      </div>
+      <div id="globalSearchResults"></div>
+    </div>
+  </div>
+
+  <!-- News Reader Modal -->
+  <div class="modal-overlay" id="newsModal" role="dialog" aria-modal="true" aria-label="Article reader">
+    <div class="modal-panel modal-panel-anim">
+      <div class="modal-head">
+        <span class="eyebrow" style="margin:0;">Official Circular Reader</span>
+        <button type="button" class="modal-close" id="newsModalClose" aria-label="Close article">✕</button>
+      </div>
+      <div id="newsModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Receipt / Statement Preview Modal -->
+  <div class="modal-overlay" id="receiptModal" role="dialog" aria-modal="true" aria-label="Disbursement receipt">
+    <div class="modal-panel modal-panel-anim">
+      <div class="modal-head">
+        <span class="eyebrow" style="margin:0;">Account Statement &amp; Receipt</span>
+        <button type="button" class="modal-close" id="receiptModalClose" aria-label="Close receipt">✕</button>
+      </div>
+      <div id="receiptModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Scroll-to-Top Progress Ring Button -->
+  <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll back to top">
+    <svg class="scroll-top-ring" viewBox="0 0 46 46" aria-hidden="true">
+      <circle cx="23" cy="23" r="20" fill="none" stroke="rgba(22,163,74,0.18)" stroke-width="2.5"/>
+      <circle id="scrollTopRingCircle" cx="23" cy="23" r="20" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <!-- Floating "Nelfy" Support Chatbot -->
+  <button type="button" class="chat-fab" id="chatFab" aria-label="Open Nelfy support assistant">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </button>
+
+  <div class="chat-widget modal-panel-anim" id="chatWidget" role="region" aria-label="Nelfy assistant chat">
+    <div class="chat-head">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="width:10px;height:10px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;"></span>
+        <div>
+          <div style="font-weight:700;font-size:0.94rem;">Nelfy Assistant</div>
+          <div style="font-size:0.7rem;opacity:0.82;">Instant guide • Demo bot</div>
+        </div>
+      </div>
+      <button type="button" id="chatCloseBtn" style="color:#fff;font-size:1.1rem;padding:4px 8px;" aria-label="Close chat">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-chips">
+      <button type="button" class="chat-chip" data-chat-prompt="How do I apply?">How to apply?</button>
+      <button type="button" class="chat-chip" data-chat-prompt="What is the upkeep amount?">Upkeep stipend</button>
+      <button type="button" class="chat-chip" data-chat-prompt="When do I start repaying?">Repayment</button>
+      <button type="button" class="chat-chip" data-chat-prompt="Report fraud">Fraud alert</button>
+    </div>
+    <form class="chat-input-bar" id="chatForm">
+      <input type="text" id="chatInput" class="input-field" placeholder="Ask about eligibility, upkeep..." style="padding:9px 12px;font-size:0.84rem;">
+      <button type="submit" class="btn btn-primary btn-sm">Send</button>
+    </form>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
